@@ -4,11 +4,11 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Belles Chaussures Tendance | Boutique en Côte d'Ivoire</title>
-  <meta name="description" content="Découvrez la collection Belles Chaussures Tendance et commandez sur WhatsApp.">
+  <meta name="description" content="Découvrez nos chaussures et commandez sur WhatsApp.">
   <meta name="theme-color" content="#1B1210">
   <link rel="stylesheet" href="assets/css/style.css">
 </head>
-<body data-page="accueil">
+<body>
   <a class="lien-evitement" href="#contenu">Aller au contenu</a>
 
   <header class="entete">
@@ -16,57 +16,32 @@
     <button class="menu-toggle" id="menu-toggle" type="button" aria-controls="nav" aria-expanded="false">Menu</button>
     <nav class="nav" id="nav" aria-label="Navigation principale">
       <a href="index.html" aria-current="page">Accueil</a>
-      <a href="boutique.html">Boutique</a>
       <a href="contact.html">Contact</a>
       <a href="panier.html">Panier (<span class="compteur-panier">0</span>)</a>
     </nav>
   </header>
 
-  <main id="contenu">
-    <section class="hero">
-      <img class="hero-image" src="assets/images/hero.jpg" alt="Collection de chaussures" width="1600" height="1000">
-      <div class="hero-contenu reveal">
-        <h1>Chaque pas mérite du style.</h1>
-        <p>Trouvez la paire qui vous ressemble et commandez en quelques clics.</p>
-        <a class="bouton bouton-principal" href="boutique.html">Découvrir la collection</a>
-      </div>
+  <main id="contenu" class="section conteneur">
+    <section class="outils" aria-label="Recherche et filtres">
+      <label class="champ">Rechercher <input type="search" id="recherche" placeholder="Nom du modèle"></label>
+      <label class="champ">Catégorie <select id="categorie"><option value="">Toutes</option></select></label>
+      <label class="champ">Pointure <select id="pointure"><option value="">Toutes</option></select></label>
+      <label class="champ">Prix maximum (FCFA) <input type="number" id="prix-max" min="0" step="1000"></label>
+      <label class="champ">Trier par
+        <select id="tri">
+          <option value="nouveau">Nouveautés</option>
+          <option value="croissant">Prix croissant</option>
+          <option value="decroissant">Prix décroissant</option>
+        </select>
+      </label>
+      <button type="button" class="bouton bouton-contour" id="reinitialiser">Réinitialiser</button>
     </section>
 
-    <section class="section conteneur">
-      <h2>Catégories</h2>
-      <div class="grille-categories" id="categories"></div>
-    </section>
+    <div class="grille-categories" id="categories"></div>
 
-    <section class="section conteneur">
-      <h2>Nouveautés</h2>
-      <div class="grille-produits" id="nouveautes"></div>
-    </section>
-
-    <section class="section conteneur">
-      <h2>Meilleures ventes</h2>
-      <div class="grille-produits" id="meilleures-ventes"></div>
-    </section>
-
-    <section class="section conteneur">
-      <h2>Pourquoi nous choisir</h2>
-      <div class="grille-avantages">
-        <article class="verre reveal"><h3>Pointure au choix</h3><p>Sélectionnez la vôtre avant de commander.</p></article>
-        <article class="verre reveal"><h3>Commande simple</h3><p>Aucun compte à créer.</p></article>
-        <article class="verre reveal"><h3>Contact direct</h3><p>Échangez avec la boutique sur WhatsApp.</p></article>
-      </div>
-    </section>
-
-    <section class="section conteneur">
-      <h2>Avis clients</h2>
-      <div class="grille-avantages" id="temoignages"></div>
-    </section>
-
-    <section class="section conteneur">
-      <div class="appel verre reveal">
-        <h2>Votre prochaine paire vous attend</h2>
-        <a class="bouton bouton-principal" href="boutique.html">Commander maintenant</a>
-      </div>
-    </section>
+    <p id="nombre" role="status"></p>
+    <div class="grille-produits" id="catalogue"></div>
+    <div class="etat-vide" id="vide" hidden><h2>Aucun modèle trouvé</h2><p>Modifiez votre recherche.</p></div>
   </main>
 
   <footer class="pied">
@@ -83,5 +58,6 @@
   <script src="assets/js/config.js"></script>
   <script src="assets/js/products.js"></script>
   <script src="assets/js/main.js"></script>
+  <script src="assets/js/boutique.js"></script>
 </body>
 </html>
