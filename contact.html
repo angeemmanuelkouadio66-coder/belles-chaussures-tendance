@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contact | Belles Chaussures Tendance</title>
+  <meta name="description" content="Contactez Belles Chaussures Tendance sur WhatsApp.">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <a class="lien-evitement" href="#contenu">Aller au contenu</a>
+
+  <header class="entete">
+    <a class="logo" href="index.html">Belles Chaussures <span>Tendance</span></a>
+    <button class="menu-toggle" id="menu-toggle" type="button" aria-controls="nav" aria-expanded="false">Menu</button>
+    <nav class="nav" id="nav" aria-label="Navigation principale">
+      <a href="index.html">Accueil</a>
+      <a href="boutique.html">Boutique</a>
+      <a href="contact.html" aria-current="page">Contact</a>
+      <a href="panier.html">Panier (<span class="compteur-panier">0</span>)</a>
+    </nav>
+  </header>
+
+  <main id="contenu" class="section conteneur">
+    <div class="appel verre">
+      <h1>Contactez-nous</h1>
+      <p>Une question sur un modèle ou une pointure ? Écrivez-nous.</p>
+      <p class="js-numero"></p>
+      <div class="groupe-boutons" style="justify-content:center">
+        <a class="bouton bouton-principal js-whatsapp" href="contact.html">Écrire sur WhatsApp</a>
+      </div>
+    </div>
+  </main>
+
+  <footer class="pied">
+    <div class="conteneur">
+      <p class="logo">Belles Chaussures <span>Tendance</span></p>
+      <p id="reseaux">Réseaux sociaux à compléter</p>
+      <p>© <span id="annee"></span> Belles Chaussures Tendance. Site de démonstration.</p>
+    </div>
+  </footer>
+
+  <div class="notification" id="notification" role="status" aria-live="polite"></div>
+
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/products.js"></script>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>
