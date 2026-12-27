@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Boutique | Belles Chaussures Tendance</title>
+  <meta name="description" content="Recherchez et filtrez les modèles de Belles Chaussures Tendance.">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <a class="lien-evitement" href="#contenu">Aller au contenu</a>
+
+  <header class="entete">
+    <a class="logo" href="index.html">Belles Chaussures <span>Tendance</span></a>
+    <button class="menu-toggle" id="menu-toggle" type="button" aria-controls="nav" aria-expanded="false">Menu</button>
+    <nav class="nav" id="nav" aria-label="Navigation principale">
+      <a href="index.html">Accueil</a>
+      <a href="boutique.html" aria-current="page">Boutique</a>
+      <a href="contact.html">Contact</a>
+      <a href="panier.html">Panier (<span class="compteur-panier">0</span>)</a>
+    </nav>
+  </header>
+
+  <main id="contenu" class="section conteneur">
+    <h1>La collection</h1>
+
+    <section class="outils" aria-label="Recherche et filtres">
+      <label class="champ">Rechercher <input type="search" id="recherche" placeholder="Nom du modèle"></label>
+      <label class="champ">Catégorie <select id="categorie"><option value="">Toutes</option></select></label>
+      <label class="champ">Pointure <select id="pointure"><option value="">Toutes</option></select></label>
+      <label class="champ">Prix maximum (FCFA) <input type="number" id="prix-max" min="0" step="1000"></label>
+      <label class="champ">Trier par
+        <select id="tri">
+          <option value="nouveau">Nouveautés</option>
+          <option value="croissant">Prix croissant</option>
+          <option value="decroissant">Prix décroissant</option>
+        </select>
+      </label>
+      <button type="button" class="bouton bouton-contour" id="reinitialiser">Réinitialiser</button>
+    </section>
+
+    <p id="nombre" role="status"></p>
+    <div class="grille-produits" id="catalogue"></div>
+    <div class="etat-vide" id="vide" hidden><h2>Aucun modèle trouvé</h2><p>Modifiez vos filtres.</p></div>
+  </main>
+
+  <footer class="pied">
+    <div class="conteneur">
+      <p class="logo">Belles Chaussures <span>Tendance</span></p>
+      <p><a class="js-whatsapp" href="contact.html">WhatsApp</a> <span class="js-numero"></span></p>
+      <p id="reseaux">Réseaux sociaux à compléter</p>
+      <p>© <span id="annee"></span> Belles Chaussures Tendance. Site de démonstration.</p>
+    </div>
+  </footer>
+
+  <div class="notification" id="notification" role="status" aria-live="polite"></div>
+
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/products.js"></script>
+  <script src="assets/js/main.js"></script>
+  <script src="assets/js/boutique.js"></script>
+</body>
+</html>
