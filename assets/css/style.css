@@ -134,3 +134,7 @@ option{background:var(--fond)}
   .reveal{animation:apparition both;animation-timeline:view();animation-range:entry 0% entry 60%}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+/* Cartes simplifiées */
+.carte-produit select,
+.carte-produit [data-ajouter]{display:none}
+.carte-produit a.bouton{margin-top:auto;background:var(--or);color:var(--fond)}
