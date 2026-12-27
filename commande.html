@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Commande | Belles Chaussures Tendance</title>
+  <meta name="description" content="Finalisez votre commande sur WhatsApp.">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <a class="lien-evitement" href="#contenu">Aller au contenu</a>
+
+  <header class="entete">
+    <a class="logo" href="index.html">Belles Chaussures <span>Tendance</span></a>
+    <button class="menu-toggle" id="menu-toggle" type="button" aria-controls="nav" aria-expanded="false">Menu</button>
+    <nav class="nav" id="nav" aria-label="Navigation principale">
+      <a href="index.html">Accueil</a>
+      <a href="boutique.html">Boutique</a>
+      <a href="contact.html">Contact</a>
+      <a href="panier.html">Panier (<span class="compteur-panier">0</span>)</a>
+    </nav>
+  </header>
+
+  <main id="contenu" class="section conteneur">
+    <h1>Votre commande</h1>
+
+    <div class="etat-vide" id="commande-vide" hidden>
+      <h2>Votre panier est vide</h2>
+      <a class="bouton bouton-principal" href="boutique.html">Voir la collection</a>
+    </div>
+
+    <div class="panier-mise-en-page" id="commande-contenu" hidden>
+      <form class="panneau" id="form-commande" novalidate>
+        <h2>Vos coordonnées</h2>
+        <label class="champ">Nom complet <input id="nom" autocomplete="name" required></label>
+        <label class="champ">Téléphone <input type="tel" id="telephone" autocomplete="tel" required></label>
+        <label class="champ">Ville <input id="ville" autocomplete="address-level2" required></label>
+        <label class="champ">Commune ou quartier <input id="commune" required></label>
+        <label class="champ">Adresse de livraison <input id="adresse" autocomplete="street-address" required></label>
+        <label class="champ">Informations complémentaires <textarea id="infos" rows="3"></textarea></label>
+        <p class="erreur-formulaire" id="erreur" role="alert" hidden></p>
+        <button class="bouton bouton-principal">Confirmer ma commande sur WhatsApp</button>
+        <p>WhatsApp s'ouvrira : appuyez sur Envoyer pour transmettre la commande. Aucun paiement en ligne.</p>
+      </form>
+
+      <section class="panneau">
+        <h2>Récapitulatif</h2>
+        <ul id="recap"></ul>
+        <p class="total"><span>Total produits</span> <strong id="total"></strong></p>
+        <p>Frais de livraison à confirmer.</p>
+        <a class="supprimer" href="panier.html">Modifier mon panier</a>
+      </section>
+    </div>
+  </main>
+
+  <footer class="pied">
+    <div class="conteneur">
+      <p class="logo">Belles Chaussures <span>Tendance</span></p>
+      <p><a class="js-whatsapp" href="contact.html">WhatsApp</a> <span class="js-numero"></span></p>
+      <p id="reseaux">Réseaux sociaux à compléter</p>
+      <p>© <span id="annee"></span> Belles Chaussures Tendance. Site de démonstration.</p>
+    </div>
+  </footer>
+
+  <div class="notification" id="notification" role="status" aria-live="polite"></div>
+
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/products.js"></script>
+  <script src="assets/js/main.js"></script>
+  <script src="assets/js/checkout.js"></script>
+</body>
+</html>
