@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Produit | Belles Chaussures Tendance</title>
+  <meta name="description" content="Détails, pointures et commande d'un modèle.">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <a class="lien-evitement" href="#contenu">Aller au contenu</a>
+
+  <header class="entete">
+    <a class="logo" href="index.html">Belles Chaussures <span>Tendance</span></a>
+    <button class="menu-toggle" id="menu-toggle" type="button" aria-controls="nav" aria-expanded="false">Menu</button>
+    <nav class="nav" id="nav" aria-label="Navigation principale">
+      <a href="index.html">Accueil</a>
+      <a href="boutique.html">Boutique</a>
+      <a href="contact.html">Contact</a>
+      <a href="panier.html">Panier (<span class="compteur-panier">0</span>)</a>
+    </nav>
+  </header>
+
+  <main id="contenu" class="section conteneur">
+    <p><a href="boutique.html">← Retour à la boutique</a></p>
+    <div class="etat-vide" id="introuvable" hidden><h1>Modèle introuvable</h1></div>
+
+    <article class="fiche-produit" id="fiche">
+      <div>
+        <img class="galerie-principale" id="image" src="assets/images/produit-1.jpg" alt="">
+        <div class="miniatures" id="miniatures"></div>
+      </div>
+      <div class="fiche-infos verre">
+        <p id="cat"></p>
+        <h1 id="nom"></h1>
+        <p class="prix" id="prix"></p>
+        <p id="description"></p>
+        <h3>Pointure</h3>
+        <div class="tailles" id="tailles" role="group" aria-label="Pointure"></div>
+        <label for="quantite">Quantité</label>
+        <div class="quantite">
+          <input type="number" id="quantite" value="1" min="1" max="99">
+        </div>
+        <div class="groupe-boutons">
+          <button type="button" class="bouton bouton-principal" id="ajouter">Ajouter au panier</button>
+          <button type="button" class="bouton bouton-contour" id="commander">Commander sur WhatsApp</button>
+        </div>
+      </div>
+    </article>
+
+    <section class="section" id="similaires">
+      <h2>Vous aimerez aussi</h2>
+      <div class="grille-produits" id="liste-similaires"></div>
+    </section>
+  </main>
+
+  <dialog class="zoom" id="zoom">
+    <form method="dialog">
+      <button class="bouton bouton-principal">Fermer</button>
+    </form>
+    <img id="image-zoom" src="assets/images/produit-1.jpg" alt="Photo agrandie">
+  </dialog>
+
+  <footer class="pied">
+    <div class="conteneur">
+      <p class="logo">Belles Chaussures <span>Tendance</span></p>
+      <p><a class="js-whatsapp" href="contact.html">WhatsApp</a> <span class="js-numero"></span></p>
+      <p id="reseaux">Réseaux sociaux à compléter</p>
+      <p>© <span id="annee"></span> Belles Chaussures Tendance. Site de démonstration.</p>
+    </div>
+  </footer>
+
+  <div class="notification" id="notification" role="status" aria-live="polite"></div>
+
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/products.js"></script>
+  <script src="assets/js/main.js"></script>
+  <script src="assets/js/product.js"></script>
+</body>
+</html>
