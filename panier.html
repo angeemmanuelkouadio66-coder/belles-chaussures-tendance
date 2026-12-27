@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Panier | Belles Chaussures Tendance</title>
+  <meta name="description" content="Votre sélection de chaussures.">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <a class="lien-evitement" href="#contenu">Aller au contenu</a>
+
+  <header class="entete">
+    <a class="logo" href="index.html">Belles Chaussures <span>Tendance</span></a>
+    <button class="menu-toggle" id="menu-toggle" type="button" aria-controls="nav" aria-expanded="false">Menu</button>
+    <nav class="nav" id="nav" aria-label="Navigation principale">
+      <a href="index.html">Accueil</a>
+      <a href="boutique.html">Boutique</a>
+      <a href="contact.html">Contact</a>
+      <a href="panier.html" aria-current="page">Panier (<span class="compteur-panier">0</span>)</a>
+    </nav>
+  </header>
+
+  <main id="contenu" class="section conteneur">
+    <h1>Votre panier</h1>
+
+    <div class="etat-vide" id="panier-vide" hidden>
+      <h2>Votre panier est vide</h2>
+      <p>Trouvez la paire qui vous plaît.</p>
+      <a class="bouton bouton-principal" href="boutique.html">Découvrir la collection</a>
+    </div>
+
+    <div class="panier-mise-en-page" id="panier-contenu" hidden>
+      <section class="panneau" aria-label="Articles">
+        <ul id="liste-panier"></ul>
+        <button type="button" class="supprimer" id="vider">Vider le panier</button>
+      </section>
+      <section class="panneau">
+        <h2>Récapitulatif</h2>
+        <p class="total"><span>Sous-total</span> <strong id="sous-total"></strong></p>
+        <p class="total"><span>Total produits</span> <strong id="total"></strong></p>
+        <p>Frais de livraison à confirmer avec la boutique.</p>
+        <div class="groupe-boutons">
+          <a class="bouton bouton-principal" href="commande.html">Passer ma commande</a>
+          <a class="bouton bouton-contour" href="boutique.html">Continuer mes achats</a>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="pied">
+    <div class="conteneur">
+      <p class="logo">Belles Chaussures <span>Tendance</span></p>
+      <p><a class="js-whatsapp" href="contact.html">WhatsApp</a> <span class="js-numero"></span></p>
+      <p id="reseaux">Réseaux sociaux à compléter</p>
+      <p>© <span id="annee"></span> Belles Chaussures Tendance. Site de démonstration.</p>
+    </div>
+  </footer>
+
+  <div class="notification" id="notification" role="status" aria-live="polite"></div>
+
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/products.js"></script>
+  <script src="assets/js/main.js"></script>
+  <script src="assets/js/cart.js"></script>
+</body>
+</html>
