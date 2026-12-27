@@ -186,6 +186,33 @@ if (CONFIG.reseaux.length) {
 }
 document.querySelectorAll(".js-numero").forEach(el => el.textContent = CONFIG.whatsapp ? "+" + CONFIG.whatsapp : "(numéro à confirmer)");
 remplir("annee", new Date().getFullYear());
+// ===== Icônes dessinées (sans emoji) =====
+(() => {
+  const icone = trace =>
+    `<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${trace}</svg>`;
+
+  const maison = icone('<path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/>');
+  const coeur = icone('<path d="M12 20s-8-5-8-11a4.5 4.5 0 018-2.8A4.5 4.5 0 0120 9c0 6-8 11-8 11z"/>');
+  const panier = icone('<path d="M2 3h3l2.5 12h11L21 7H6"/><circle cx="9" cy="20" r="1.5"/><circle cx="17" cy="20" r="1.5"/>');
+  const bulle = icone('<path d="M4 5h16v11H9l-5 4z"/>');
+  const compteur = '<span class="compteur-panier">0</span>';
+
+  const remplacer = (selecteur, contenu) => {
+    const element = document.querySelector(selecteur);
+    if (element) element.innerHTML = contenu;
+  };
+
+  // Barre du bas
+  remplacer('.barre-app a[href="index.html"]', `${maison}<span>Accueil</span>`);
+  remplacer('#onglet-favoris', `${coeur}<span>Favoris</span>`);
+  remplacer('.barre-app a[href="panier.html"]', `${panier}<span>Panier (${compteur})</span>`);
+  remplacer('.barre-app a[href="contact.html"]', `${bulle}<span>Contact</span>`);
+
+  // Boutons du haut (ordinateur)
+  remplacer('.actions a[href="panier.html"]', `${panier} ${compteur}`);
+
+  BCT.compter();
+})();
 BCT.compter();
 window.addEventListener("pageshow", BCT.compter);
 window.addEventListener("storage", BCT.compter);
