@@ -167,3 +167,68 @@ remplir("annee", new Date().getFullYear());
 BCT.compter();
 window.addEventListener("pageshow", BCT.compter);
 window.addEventListener("storage", BCT.compter);
+
+// ===== Retouches de présentation =====
+(() => {
+  document.head.insertAdjacentHTML("beforeend", `<style>
+    .entete{background:rgba(15,15,15,.9)}
+
+    /* Petites cartes, 2 par ligne */
+    .grille-produits{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+    .carte-produit{padding:6px;gap:4px;border-radius:16px}
+    .carte-produit img{border-radius:12px}
+    .carte-produit h3{font-size:.85rem}
+    .carte-produit .prix{font-size:.9rem;margin:0}
+    .carte-produit .bouton{min-height:40px;padding:6px;font-size:.75rem}
+    .carte-produit .coeur{width:34px;height:34px;top:10px;right:10px}
+    @media (min-width:700px){.grille-produits{grid-template-columns:repeat(4,minmax(0,1fr))}}
+
+    /* Catégories : le nom seulement */
+    .grille-categories{display:flex;flex-wrap:wrap;gap:10px}
+    .categorie{aspect-ratio:auto;border-radius:30px;background:none}
+    .categorie img{display:none}
+    .categorie span{position:static;display:block;padding:10px 22px;border-radius:30px;border:1px solid var(--or)}
+
+    /* Nouvelle bannière */
+    .hero{min-height:420px;background:
+      radial-gradient(circle at 85% 12%,#FF8500 0 70px,transparent 71px),
+      radial-gradient(circle at 85% 12%,rgba(255,107,0,.3) 0 130px,transparent 131px),
+      linear-gradient(150deg,#2b1205,#0A0A0A 60%,#5a2400)}
+    .hero-image{display:none}
+    .hero-contenu{background:none;border:0;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+
+    /* Texte qui défile */
+    .defilant{overflow:hidden;white-space:nowrap;margin:14px 0;padding:10px 0;background:var(--or);color:#000;font-weight:800}
+    .defilant div{display:inline-block;animation:defile 14s linear infinite}
+    .defilant span{padding-right:40px}
+    @keyframes defile{to{transform:translateX(-50%)}}
+
+    .retour{display:inline-flex;align-items:center;justify-content:center;width:46px;height:46px;margin-bottom:12px;border-radius:50%;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.08);cursor:pointer}
+  </style>`);
+
+  // Texte défilant sous la bannière
+  const hero = document.querySelector(".hero");
+  if (hero) {
+    const texte = "<span>Nouvelle collection</span><span>Choisissez votre pointure</span><span>Commandez sur WhatsApp</span>";
+    hero.insertAdjacentHTML("afterend", `<div class="defilant"><div>${texte}${texte}</div></div>`);
+  } else {
+    // Flèche retour sur les autres pages
+    document.querySelector('#contenu > p > a[href="boutique.html"]')?.parentElement.remove();
+    BCT.$("contenu").insertAdjacentHTML("afterbegin", `<button type="button" class="retour" aria-label="Retour"><svg viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>`);
+    document.querySelector(".retour").addEventListener("click", () => {
+      if (document.referrer.startsWith(location.origin) && history.length > 1) history.back();
+      else location.href = "index.html";
+    });
+  }
+
+  // Effet quand on appuie
+  document.addEventListener("pointerdown", e => {
+    const cible = e.target.closest(".bouton, button, .categorie");
+    if (!cible) return;
+    cible.animate([
+      { transform: "scale(1)", filter: "brightness(1)" },
+      { transform: "scale(.92)", filter: "brightness(1.4)", boxShadow: "0 0 0 8px rgba(255,107,0,.35)" },
+      { transform: "scale(1)", filter: "brightness(1)" }
+    ], { duration: 320, easing: "ease-out" });
+  });
+})();
